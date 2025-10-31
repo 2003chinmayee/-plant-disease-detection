@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Plant Disease Detector</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to right, #e0f7fa, #f0f4c3);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            margin-top: 50px;
+            background: white;
+            border-radius: 16px;
+            padding: 30px 40px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 90%;
+        }
+
+        h1 {
+            font-weight: 700;
+            color: #2e7d32;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input[type="file"] {
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 6px;
+            background: #f9f9f9;
+            cursor: pointer;
+        }
+
+        input[type="submit"] {
+            background: #43a047;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #2e7d32;
+        }
+
+        .result-card {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            background: #fafafa;
+        }
+
+        .result-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #1b5e20;
+        }
+
+        .severity {
+            margin: 10px 0;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .percent-low {
+            color: #388e3c;
+        }
+
+        .percent-medium {
+            color: #f57f17;
+        }
+
+        .percent-high {
+            color: #d32f2f;
+        }
+
+        .suggestion {
+            background: #e8f5e9;
+            padding: 10px;
+            border-left: 5px solid #66bb6a;
+            margin-top: 10px;
+            font-size: 15px;
+            text-align: left;
+            border-radius: 4px;
+        }
+
+        .plant-image {
+            margin-top: 20px;
+            border-radius: 10px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        @media screen and (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌿 Plant Disease Detector</h1>
+
+        <form method="post" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/*" required>
+            <input type="submit" value="Analyze Plant">
+        </form>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if result %}
+            <div class="result-card">
+                <div class="result-title">Detected: {{ result }}</div>
+
+                {% if percent %}
+                    <div class="severity">
+                        Severity: 
+                        <span class="{% if percent > 85 %}percent-high{% elif percent > 75 %}percent-medium{% else %}percent-low{% endif %}">
+                            {{ percent }}%
+                        </span>
+                    </div>
+                {% endif %}
+
+                <div class="suggestion"><strong>Fertilizer Advice:</strong> {{ suggestion }}</div>
+                <img src="{{ url_for('static', filename=filename) }}" class="plant-image" alt="Uploaded Plant Image">
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
